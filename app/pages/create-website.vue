@@ -21,7 +21,7 @@ const count = computed(() => Array.from(normalizeGenre(session.value.genre)).len
 let observer: IntersectionObserver | undefined
 let generation = 0
 
-const title = 'Instant website preview — your genre, your style | Rumi Works'
+const title = 'Instant website preview: your genre, your style | Rumi Works'
 const description = 'Type your business or industry, choose Fancy or Informative, and instantly explore a personalised one-page website preview. No signup needed.'
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, twitterTitle: title, twitterDescription: description,
   robots: () => showPreview.value ? 'noindex, nofollow' : config.public.indexable ? 'index, follow' : 'noindex, nofollow'
@@ -170,3 +170,6 @@ onBeforeUnmount(() => { generation++; observer?.disconnect() })
     <footer class="gw-footer"><span>Rumi Works · A little possibility, made practical.</span><NuxtLink to="/privacy">Privacy &amp; site information</NuxtLink></footer>
   </div>
 </template>
+
+<!-- Route-specific stylesheet (not global), so other pages don't load it. -->
+<style src="~/assets/css/generator.css"></style>

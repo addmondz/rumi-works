@@ -1,9 +1,9 @@
 <script setup lang="ts">
 const config = useRuntimeConfig()
 const pageTitle = 'Corporate website design & package demos | Rumi Works'
-const description = 'Explore a modern corporate website direction by Rumi Works. Try working Launch, Business and Growth demos, compare RM990–RM4,490 packages, and see what changes.'
+const description = 'Explore a modern corporate website direction by Rumi Works. Try the Launch, Business and Growth demos and compare RM990–RM4,490 packages.'
 useSeoMeta({ title: pageTitle, description, ogTitle: pageTitle, ogDescription: description, twitterTitle: pageTitle, twitterDescription: description })
-useHead(() => ({ script: config.public.siteUrl ? [{ type: 'application/ld+json', innerHTML: JSON.stringify({ '@context': 'https://schema.org', '@graph': [{ '@type': 'Organization', name: 'Rumi Works', url: config.public.siteUrl }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${config.public.siteUrl}/` }, { '@type': 'ListItem', position: 2, name: 'Website showcase', item: `${config.public.siteUrl}/showcase` }] }] }) }] : [] }))
+useHead(() => ({ script: config.public.siteUrl ? [{ type: 'application/ld+json', innerHTML: JSON.stringify({ '@context': 'https://schema.org', '@graph': [{ '@type': 'Organization', name: 'Rumi Works', url: config.public.siteUrl }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${config.public.siteUrl}/` }, { '@type': 'ListItem', position: 2, name: 'Website showcase', item: `${config.public.siteUrl}/showcase` }] }, { '@type': 'FAQPage', mainEntity: questions.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) }] }) }] : [] }))
 const menuOpen = ref(false)
 const menuButton = ref<HTMLButtonElement | null>(null)
 function closeMenu() { menuOpen.value = false; menuButton.value?.focus() }
@@ -104,3 +104,6 @@ const questions = [
     <footer class="sc-footer"><div class="sc-wrap"><NuxtLink to="/" class="sc-brand">rumi<span>works</span><i aria-hidden="true">.</i></NuxtLink><nav aria-label="Showcase footer"><NuxtLink to="/">Original homepage</NuxtLink><NuxtLink to="/packages">Package terms</NuxtLink><NuxtLink to="/privacy">Privacy &amp; site information</NuxtLink></nav><span>© {{ new Date().getFullYear() }} Rumi Works</span></div></footer>
   </div>
 </template>
+
+<!-- Route-specific stylesheet (not global), so other pages don't load it. -->
+<style src="~/assets/css/showcase.css"></style>

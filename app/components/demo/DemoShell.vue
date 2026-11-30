@@ -31,3 +31,6 @@ const launchNav = [{ label: 'Approach', hash: '#approach' }, { label: 'Services'
     </footer>
   </div>
 </template>
+
+<!-- Route-specific stylesheet (not global), so other pages don't load it. -->
+<style src="~/assets/css/demos.css"></style>
