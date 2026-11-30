@@ -1,7 +1,19 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: 'Custom software for business workflows | Rumi Works',
-  description: 'Explore practical custom software for SME workflows: customer portals, internal dashboards, and connected business processes. Scope first, build with purpose.',
+import type { Faq } from '~/composables/usePageSeo'
+const title = 'Custom Software Development Malaysia | Rumi Works'
+const description = 'Custom software development for SME workflows in Malaysia: customer portals, internal dashboards and connected processes. Scope first, build with purpose.'
+const faqs: Faq[] = [
+  { q: 'Do I definitely need custom software?', a: 'Not always. An existing tool, a better setup, or a simpler process may be a better fit. The first conversation should establish the problem, not assume the solution.' },
+  { q: 'Can it connect to our current tools?', a: 'Potentially. We would first check the available APIs, account permissions, data formats, vendor terms, and integration costs. An integration is only included when it is explicitly scoped.' },
+  { q: 'What about sensitive information?', a: 'Data sensitivity, access controls, retention, backups, and any compliance requirements need to be identified during discovery. Avoid sharing production credentials or confidential customer data in an initial brief.' },
+  { q: 'What happens after launch?', a: 'Support, maintenance, hosting, and future development are agreed separately. The website edit plan does not include custom-software support.' }
+]
+usePageSeo({
+  title,
+  description,
+  breadcrumbs: [{ name: 'Custom software', path: '/custom-software' }],
+  // FAQPage mirrors the FAQs rendered below from the same array.
+  jsonLd: siteUrl => [serviceNode(siteUrl, { name: 'Custom software development', serviceType: 'Custom software development', description, path: '/custom-software' }), faqNode(faqs)]
 })
 </script>
 
@@ -42,11 +54,12 @@ useSeoMeta({
     <section class="section container">
       <div class="section-heading"><p class="section-kicker">Good questions</p><h2>Before we build anything.</h2></div>
       <div class="faq-grid">
-        <details><summary>Do I definitely need custom software?</summary><p>Not always. An existing tool, a better setup, or a simpler process may be a better fit. The first conversation should establish the problem, not assume the solution.</p></details>
-        <details><summary>Can it connect to our current tools?</summary><p>Potentially. We would first check the available APIs, account permissions, data formats, vendor terms, and integration costs. An integration is only included when it is explicitly scoped.</p></details>
-        <details><summary>What about sensitive information?</summary><p>Data sensitivity, access controls, retention, backups, and any compliance requirements need to be identified during discovery. Avoid sharing production credentials or confidential customer data in an initial brief.</p></details>
-        <details><summary>What happens after launch?</summary><p>Support, maintenance, hosting, and future development are agreed separately. The website edit plan does not include custom-software support.</p></details>
+        <details v-for="faq in faqs" :key="faq.q"><summary>{{ faq.q }}</summary><p>{{ faq.a }}</p></details>
       </div>
+    </section>
+    <section class="section container" aria-labelledby="related-services-title">
+      <div class="section-heading"><p class="section-kicker">Related services</p><h2 id="related-services-title">Explore more from Rumi Works.</h2></div>
+      <ul class="related-links"><li><NuxtLink class="text-link" to="/website-development">Website development for KL &amp; Selangor businesses <span aria-hidden="true">↗</span></NuxtLink></li><li><NuxtLink class="text-link" to="/packages">Compare website packages &amp; pricing <span aria-hidden="true">↗</span></NuxtLink></li><li><NuxtLink class="text-link" to="/work">See our concept work <span aria-hidden="true">↗</span></NuxtLink></li></ul>
     </section>
     <SiteCta />
   </div>

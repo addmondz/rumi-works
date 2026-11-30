@@ -1,5 +1,11 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Rumi Works — Websites & software that work for your business', description: 'Thoughtful websites and practical custom software for businesses in Kuala Lumpur and Selangor. Explore clear website packages and a simpler way to build.' })
+const config = useRuntimeConfig()
+usePageSeo({
+  title: 'Rumi Works — Websites & software that work for your business',
+  description: 'Thoughtful websites and practical custom software for businesses in Kuala Lumpur and Selangor. Explore clear website packages and a simpler way to build.',
+  // Organization/LocalBusiness on the homepage only, using details shown on the site.
+  jsonLd: siteUrl => [organizationNode(siteUrl, config.public), { '@type': 'WebSite', name: SITE_NAME, url: absoluteUrl(siteUrl, '/'), inLanguage: 'en-MY' }]
+})
 const services = [
   { n: '01', title: 'A website that means business.', text: 'Make the right first impression. Help people understand what you do, see your value, and take the next step.', link: '/website-development', action: 'Website development', tags: ['Business websites', 'Landing pages', 'CMS websites'], icon: '↗' },
   { n: '02', title: 'Less busywork. More progress.', text: 'Move beyond scattered spreadsheets and repetitive admin. Build a tool around the way your business actually works.', link: '/custom-software', action: 'Custom software', tags: ['Internal tools', 'Client portals', 'Workflow systems'], icon: '⌘' }

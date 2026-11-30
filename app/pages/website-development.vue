@@ -1,7 +1,11 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: 'Website development for KL & Selangor businesses | Rumi Works',
-  description: 'Thoughtful, mobile-friendly business websites for SMEs in Kuala Lumpur and Selangor. Explore proposed packages, what is included, and how the project works.',
+const title = 'Website Development for KL & Selangor SMEs | Rumi Works'
+const description = "Mobile-friendly business websites for SMEs in Kuala Lumpur and Selangor. Explore proposed packages, what's included and how a website project works."
+usePageSeo({
+  title,
+  description,
+  breadcrumbs: [{ name: 'Website development', path: '/website-development' }],
+  jsonLd: siteUrl => [serviceNode(siteUrl, { name: 'Website development', serviceType: 'Website design and development', description, path: '/website-development' })]
 })
 </script>
 
@@ -50,6 +54,10 @@ useSeoMeta({
 
     <section class="section container">
       <div class="callout"><div><p class="section-kicker">A sensible starting point</p><h2>Website packages<br>from a proposed RM990.</h2><p>From a focused single page to a content-managed business website. Final pricing depends on the agreed scope.</p></div><NuxtLink class="button button-dark" to="/packages">Compare packages <span aria-hidden="true">↗</span></NuxtLink></div>
+    </section>
+    <section class="section container" aria-labelledby="related-services-title">
+      <div class="section-heading"><p class="section-kicker">Related services</p><h2 id="related-services-title">Explore more from Rumi Works.</h2></div>
+      <ul class="related-links"><li><NuxtLink class="text-link" to="/custom-software">Custom software development for business workflows <span aria-hidden="true">↗</span></NuxtLink></li><li><NuxtLink class="text-link" to="/packages">Compare website packages &amp; pricing <span aria-hidden="true">↗</span></NuxtLink></li><li><NuxtLink class="text-link" to="/insights/website-cost-malaysia">Planning a website budget in Malaysia <span aria-hidden="true">↗</span></NuxtLink></li></ul>
     </section>
     <SiteCta />
   </div>
