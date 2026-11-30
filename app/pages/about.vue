@@ -1,7 +1,8 @@
 <script setup lang="ts">
-useSeoMeta({
+usePageSeo({
   title: 'About the approach | Rumi Works',
   description: 'Rumi Works brings a practical, thoughtful approach to websites and custom software for businesses in Kuala Lumpur and Selangor.',
+  breadcrumbs: [{ name: 'About', path: '/about' }]
 })
 </script>
 
