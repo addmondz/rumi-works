@@ -56,6 +56,7 @@ Copy `.env.example` to `.env`, or set the same variables in your build environme
 | `NUXT_PUBLIC_SITE_URL` | Empty; final HTTPS origin | Enables canonical URLs and, together with production mode, indexable SEO output. Use an origin such as `https://your-confirmed-domain.tld`, not a subdirectory. |
 | `NUXT_PUBLIC_WHATSAPP` | Empty; international digits only | Confirmed WhatsApp recipient, without `+`, spaces, or punctuation. |
 | `NUXT_PUBLIC_CONTACT_EMAIL` | Empty; valid email address | Confirmed business email recipient. |
+| `NUXT_PUBLIC_GA_MEASUREMENT_ID` | `G-1J3FT8P1QL` | GA4 Measurement ID. One async gtag tag is added at the end of every page; set it empty to disable. Never add a second GA tag elsewhere. |
 
 For a static deployment, changing these values after upload does **not** change the site. Update the build configuration, regenerate, retest, and replace the generated files.
 
@@ -76,6 +77,22 @@ The safe default is a non-indexable preview:
 The 14 fictional `/demos/` pages always use `noindex, follow`, including in production, and are deliberately excluded from the sitemap. They show package functionality; they are not real businesses to promote in search. In preview, `robots.txt` still disallows the entire site. Robots directives are not access controls.
 
 Production indexing requires **both** `NUXT_PUBLIC_SITE_MODE=production` and a valid, non-local HTTPS `NUXT_PUBLIC_SITE_URL`. Generation then emits canonical URLs, an allow-crawl `robots.txt`, and `sitemap.xml` containing the 12 agency routes (including `/showcase` and `/create-website`). The configured URL is normalized to its origin. Preview indexing controls are not authentication or access control.
+
+## SEO and canonical host (rumisolution.com)
+
+Production build for the live domain:
+
+```sh
+NUXT_PUBLIC_SITE_MODE=production NUXT_PUBLIC_SITE_URL=https://rumisolution.com npm run generate
+```
+
+- **Canonical origin:** `https://rumisolution.com`, no `www`, no trailing slash (homepage is `/`). `app/app.vue` emits a self-referencing canonical and `og:url` on every page.
+- **Per-page metadata:** each page calls `usePageSeo()` (`app/composables/usePageSeo.ts`) for its title (≤ 60 characters), description (≤ 155), Open Graph/Twitter tags, BreadcrumbList and page-specific JSON-LD: Organization/LocalBusiness + WebSite on the homepage, Service on `/website-development` and `/custom-software`, and FAQPage only where FAQs are rendered (`/custom-software`, `/packages`, `/showcase`). FAQ JSON-LD and the visible FAQ come from the same array. JSON-LD is only emitted when a site URL is configured.
+- **Redirects:** `public/.htaccess` (Apache/LiteSpeed, e.g. Hostinger) sends `www` and `http` to `https://rumisolution.com` with a 301, redirects `/page/` to `/page`, serves `/page` from `/page/index.html`, uses `404.html`, and caches `/_nuxt/` for a year. On nginx use the equivalent `return 301 https://rumisolution.com$request_uri;` server blocks plus `try_files $uri $uri/index.html =404;`.
+- **Sitemap:** `scripts/prepare-seo.mjs` writes `sitemap.xml` and `robots.txt` at build time from `scripts/seo-config.mjs` plus published entries in `content/registry.mjs`.
+- **Case studies and Insights scaffolds:** `/case-studies`, `/case-studies/[slug]` and `/insights/[slug]` read `content/registry.mjs`. Entries with `placeholder: true` are `noindex, follow` and stay out of the sitemap (as does the case-study index until one is published). Never add invented clients, results or quotes.
+- **CSS:** only `main.css` is global. `showcase.css`, `generator.css` and `demos.css` load only with the page or component that uses them.
+- **Outside the repo:** point `www` DNS to the same host, make sure the TLS certificate covers `www`, submit `https://rumisolution.com/sitemap.xml` in Google Search Console, and confirm the GA4 web stream for `rumisolution.com` (enhanced measurement tracks client-side page changes).
 
 ## Pages and source map
 

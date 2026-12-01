@@ -1,7 +1,12 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: 'Planning a website budget in Malaysia | Rumi Works',
-  description: 'A practical guide to planning a business website budget using Rumi Works proposed packages. Understand one-off costs, renewals, content, CMS, and exclusions.',
+const title = 'Planning a website budget in Malaysia | Rumi Works'
+const description = 'A practical guide to planning a business website budget with Rumi Works proposed packages: one-off costs, renewals, content, CMS and exclusions.'
+usePageSeo({
+  title,
+  description,
+  breadcrumbs: [{ name: 'Insights', path: '/insights' }, { name: 'Planning a website budget', path: '/insights/website-cost-malaysia' }],
+  // No datePublished: the article shows no date. TODO(owner): add one when known.
+  jsonLd: siteUrl => [{ '@type': 'Article', headline: title, description, url: absoluteUrl(siteUrl, '/insights/website-cost-malaysia'), author: { '@type': 'Organization', name: SITE_NAME }, publisher: { '@type': 'Organization', name: SITE_NAME } }]
 })
 </script>
 

@@ -1,7 +1,19 @@
 <script setup lang="ts">
-useSeoMeta({
+import type { Faq } from '~/composables/usePageSeo'
+const faqs: Faq[] = [
+  { q: 'What counts as a page or section?', a: 'A page is a distinct website URL, such as About or Services. A section is a content block within a page, such as the introduction, services, or FAQ. The RM990 proposal covers one page with up to six sections.' },
+  { q: 'What does standard CMS mean?', a: 'The RM4490 proposal includes a standard content-management setup for agreed content. The platform, editable fields, access, hosting requirements, and any licence costs are confirmed during scoping. Bespoke dashboards and workflows are not a standard CMS.' },
+  { q: 'Do you provide the content and domain?', a: 'Domain registration and renewal are separate. You provide approved business information, images, and core copy unless writing or asset sourcing is specifically included in the quote. Brand design, photography, and translations are separately scoped.' },
+  { q: 'Can I add booking, payments, or ecommerce?', a: 'These need a separate scope. Payment gateways, online stores, booking systems, integrations, data migration, and third-party subscription fees are not included by default.' },
+  { q: 'How long does a project take?', a: 'A schedule is agreed after reviewing the scope, content readiness, dependencies, and approval process. Package pricing alone does not promise a delivery date.' },
+  { q: 'Are these final prices?', a: 'No. They are proposed starting packages, subject to final scope and a written quotation. The quotation should confirm any applicable taxes, third-party fees, and additional work before you commit.' }
+]
+usePageSeo({
   title: 'Website packages & transparent pricing | Rumi Works',
-  description: 'Compare proposed Rumi Works website packages from RM990, RM2490, and RM4490. See page limits, first-year hosting, annual renewals, and optional editing support.',
+  description: 'Compare proposed Rumi Works website packages from RM990, RM2490 and RM4490: page limits, first-year hosting, annual renewals and optional editing.',
+  breadcrumbs: [{ name: 'Packages', path: '/packages' }],
+  // FAQPage mirrors the FAQs rendered below from the same array.
+  jsonLd: () => [faqNode(faqs)]
 })
 </script>
 
@@ -14,7 +26,7 @@ useSeoMeta({
       <p class="small-note">Proposed package pricing in Malaysian ringgit. Final pricing, deliverables, and timeline are confirmed in your quotation.</p>
     </section>
 
-    <section class="container pricing-section" aria-label="Compare proposed website packages"><PricingCards /></section>
+    <section class="container pricing-section" aria-labelledby="packages-compare-title"><h2 id="packages-compare-title" class="sr-only">Compare proposed website packages</h2><PricingCards /></section>
 
     <section class="section container">
       <div class="two-col">
@@ -40,12 +52,7 @@ useSeoMeta({
     <section class="section container">
       <div class="section-heading"><p class="section-kicker">Before you choose</p><h2>The small print,<br>in plain language.</h2></div>
       <div class="faq-grid">
-        <details open><summary>What counts as a page or section?</summary><p>A page is a distinct website URL, such as About or Services. A section is a content block within a page, such as the introduction, services, or FAQ. The RM990 proposal covers one page with up to six sections.</p></details>
-        <details><summary>What does standard CMS mean?</summary><p>The RM4490 proposal includes a standard content-management setup for agreed content. The platform, editable fields, access, hosting requirements, and any licence costs are confirmed during scoping. Bespoke dashboards and workflows are not a standard CMS.</p></details>
-        <details><summary>Do you provide the content and domain?</summary><p>Domain registration and renewal are separate. You provide approved business information, images, and core copy unless writing or asset sourcing is specifically included in the quote. Brand design, photography, and translations are separately scoped.</p></details>
-        <details><summary>Can I add booking, payments, or ecommerce?</summary><p>These need a separate scope. Payment gateways, online stores, booking systems, integrations, data migration, and third-party subscription fees are not included by default.</p></details>
-        <details><summary>How long does a project take?</summary><p>A schedule is agreed after reviewing the scope, content readiness, dependencies, and approval process. Package pricing alone does not promise a delivery date.</p></details>
-        <details><summary>Are these final prices?</summary><p>No. They are proposed starting packages, subject to final scope and a written quotation. The quotation should confirm any applicable taxes, third-party fees, and additional work before you commit.</p></details>
+        <details v-for="(faq, index) in faqs" :key="faq.q" :open="index === 0"><summary>{{ faq.q }}</summary><p>{{ faq.a }}</p></details>
       </div>
       <NuxtLink class="text-link" to="/insights/website-cost-malaysia">Read the website budgeting guide <span aria-hidden="true">↗</span></NuxtLink>
     </section>

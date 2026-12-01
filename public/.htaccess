@@ -1,0 +1,44 @@
+# Apache / LiteSpeed (e.g. Hostinger shared hosting) rules for the static build
+# in .output/public. Canonical origin: https://rumisolution.com (no www, no
+# trailing slash except on the homepage). Host and scheme fixes are one 301 hop.
+# Other hosts (nginx, Netlify, Cloudflare Pages...) ignore this file; see
+# README "SEO and canonical host" for equivalents.
+
+Options -Indexes -MultiViews
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1) www.rumisolution.com (http or https) -> https://rumisolution.com
+  RewriteCond %{HTTP_HOST} ^www\.rumisolution\.com$ [NC]
+  RewriteRule ^ https://rumisolution.com%{REQUEST_URI} [R=301,L]
+
+  # 2) http://rumisolution.com -> https://rumisolution.com
+  #    (X-Forwarded-Proto check avoids a loop behind a TLS-terminating CDN/proxy)
+  RewriteCond %{HTTP_HOST} ^rumisolution\.com$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://rumisolution.com%{REQUEST_URI} [R=301,L]
+
+  # 3) /page/ -> /page (matches the canonical URLs and sitemap)
+  RewriteCond %{HTTP_HOST} ^rumisolution\.com$ [NC]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.+)/$ https://rumisolution.com/$1 [R=301,L]
+  # (other hosts, e.g. a staging preview, keep a relative redirect)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # 4) Serve /page from the prerendered /page/index.html without redirecting
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+[^/])$ /$1/index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Hashed Nuxt assets never change; cache them for a year.
+  <If "%{REQUEST_URI} =~ m#^/_nuxt/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-useSeoMeta({
+usePageSeo({
   title: 'Privacy information — launch draft | Rumi Works',
   description: 'How this website preview handles your enquiry brief and contact links, and what needs to be confirmed before production launch.',
+  breadcrumbs: [{ name: 'Privacy', path: '/privacy' }]
 })
 </script>
 

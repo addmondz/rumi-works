@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const config = useRuntimeConfig()
 const route = useRoute()
-useSeoMeta({ title: 'Start a project — Rumi Works', description: 'Put together a simple project brief for a website or custom software project. No account needed. Your draft stays in this browser until you choose to share it.' })
+usePageSeo({ title: 'Start a project — Rumi Works', description: 'Put together a simple project brief for a website or custom software project. No account needed; your draft stays in this browser until you share it.', breadcrumbs: [{ name: 'Contact', path: '/contact' }] })
 const packages: Record<string, string> = { launch: 'Launch website — RM990 proposed', business: 'Business website — RM2,490 proposed', growth: 'Growth website — RM4,490 proposed' }
 const projectType = ref('Business website')
 // Read package hints after hydration: one static HTML file serves every query string.

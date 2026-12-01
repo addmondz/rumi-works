@@ -1,5 +1,9 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Concept work & design thinking — Rumi Works', description: 'Explore two clearly labelled Rumi Works concept designs: an editorial business website and an operations dashboard. Illustrative concepts, not client work.' })
+usePageSeo({
+  title: 'Concept work & design thinking — Rumi Works',
+  description: 'Explore two clearly labelled Rumi Works concept designs: an editorial business website and an operations dashboard. Illustrative concepts, not client work.',
+  breadcrumbs: [{ name: 'Concept work', path: '/work' }]
+})
 </script>
 <template>
   <section class="page-hero container"><p class="eyebrow">EXPLORATIONS / NOT CLIENT PROJECTS</p><h1 class="display-title">Good thinking.<br>Made tangible.</h1><p class="lead">A look at how clarity, character, and practical design can come together. These are self-initiated concepts—not commissioned client work.</p></section>
